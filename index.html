@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header>Student Portal</header>
+
+  <!-- ===== MAIN ===== -->
+  <main>
+
+    <!-- Search Bar -->
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Search by first name, last name or email…" autocomplete="off" />
+      <button onclick="applySearch()">Search</button>
+    </div>
+
+    <!-- Sort Buttons (flex, space-between) -->
+    <div class="sort-row">
+      <button class="sort-btn" onclick="sortAZ()">A → Z</button>
+      <button class="sort-btn" onclick="sortZA()">Z → A</button>
+      <button class="sort-btn" onclick="sortByMarks()">Sort by Marks</button>
+      <button class="sort-btn" onclick="sortByClass()">Sort by Class</button>
+      <button class="sort-btn" onclick="showPassing()">Passing Students</button>
+      <button class="sort-btn" onclick="sortByGender()">Sort by Gender</button>
+    </div>
+
+    <!-- Student count indicator -->
+    <div class="count-bar" id="countBar"></div>
+    <!-- Tables container (gender mode appends here) -->
+    <div id="tablesContainer">
+
+      <!-- Main single table -->
+      <div class="table-section" id="tableSection">
+        <h2 id="tableTitle" style="display:none;"></h2>
+        <div class="table-wrapper">
+          <table border="1">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Class</th>
+                <th>Marks</th>
+                <th>Result</th>
+                <th>Email</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div><!-- /tablesContainer -->
+
+  </main>
+
+  <!-- ===== SCRIPTS (data first, then logic) ===== -->
+  <script src="data.js"></script>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
